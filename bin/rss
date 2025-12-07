@@ -1,0 +1,4 @@
+#!/usr/bin/env ruby
+require_relative '../lib/rss_reader/rss_reader'
+
+RSSReader::RSSReader.new.run(ARGV)
