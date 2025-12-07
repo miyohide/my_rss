@@ -4,7 +4,7 @@ require 'rss'
 require 'open-uri'
 require 'fileutils'
 
-DATA_DIR = File.join(__dir__, "data")
+DATA_DIR = File.join(File.dirname(__dir__), "data")
 FEED_FILE = File.join(DATA_DIR, "feeds.json")
 READ_FILE = File.join(DATA_DIR, "read_items.json")
 
