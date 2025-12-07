@@ -1,12 +1,20 @@
 module RSSReader
   module Commands
+    # RSSフィードから新着記事を取得して表示するコマンドクラス
     class Fetch
+      # 初期化メソッド
+      # @param feed_repo [FeedRepository] フィードリポジトリ
+      # @param read_repo [ReadItemRepository] 既読記事リポジトリ
+      # @param fetcher [Fetcher] RSSフェッチャー
       def initialize(feed_repo, read_repo, fetcher)
         @feed_repo = feed_repo
         @read_repo = read_repo
         @fetcher = fetcher
       end
 
+      # コマンドを実行する
+      # @param args [Array<String>] コマンドライン引数（特定のURLを指定可能）
+      # 引数がない場合は登録されている全てのフィードを取得する
       def run(args)
         target = args.shift
         urls = target ? [target] : @feed_repo.all
